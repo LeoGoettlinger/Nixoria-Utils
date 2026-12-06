@@ -34,9 +34,8 @@ import org.bukkit.util.RayTraceResult;
  * In der Mod sind das eigene Items mit Effizienz 10/15, Haltbarkeit 10, Mending,
  * erzabhängigem Glück, 3×3-/5×5-Flächenabbau, 1×1-Modus (Sneaken + Rechtsklick)
  * und clientseitiger Dreh-Animation. Im Plugin: Netherite-Spitzhacke mit
- * Custom Name (Verlauf), Lore, echten Verzauberungen, PDC-Tag "nixoria_single"
- * und item_model (Texture Pack). Die Dreh-Animation ist clientseitig und kann
- * ein Server-Plugin nicht nachbauen (siehe README).
+ * Custom Name (Verlauf), Lore, echten Verzauberungen, PDC-Tag "nixoria_single",
+ * item_model + 8-Frame CustomModelData-Animation (Texture Pack, siehe DrillAnimation).
  */
 public final class DrillManager implements Listener {
     public enum Owner { JAYJAY, BOB, SAMPLE }
@@ -119,6 +118,7 @@ public final class DrillManager implements Listener {
         stack.setItemMeta(meta);
         // Startwerte wie in der Mod (Glück 0 außerhalb des Abbaus).
         sync(stack, info, 0);
+        DrillAnimation.initFrame(stack);
         return stack;
     }
 

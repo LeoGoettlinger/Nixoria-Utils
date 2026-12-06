@@ -4,6 +4,7 @@ import net.nixoria.ability.WeaponAbilities;
 import net.nixoria.catalog.WeaponCatalog;
 import net.nixoria.command.NixoriaCommands;
 import net.nixoria.config.NixoriaConfig;
+import net.nixoria.drill.DrillAnimation;
 import net.nixoria.drill.DrillManager;
 import net.nixoria.enchant.CustomEnchantments;
 import net.nixoria.gui.NixoriaMenu;
@@ -29,6 +30,7 @@ public final class NixoriaUtilsPlugin extends JavaPlugin {
         NixoriaConfig.initialize(this);
 
         DrillManager drills = new DrillManager(this);
+        DrillAnimation animation = new DrillAnimation(this);
         WeaponAbilities abilities = new WeaponAbilities(this);
         SoulboundManager soulbound = new SoulboundManager(this);
         NixoriaMenu menu = new NixoriaMenu(this);
@@ -36,12 +38,14 @@ public final class NixoriaUtilsPlugin extends JavaPlugin {
         NixoriaCommands commands = new NixoriaCommands(this, menu, soulbound);
 
         getServer().getPluginManager().registerEvents(drills, this);
+        getServer().getPluginManager().registerEvents(animation, this);
         getServer().getPluginManager().registerEvents(abilities, this);
         getServer().getPluginManager().registerEvents(soulbound, this);
         getServer().getPluginManager().registerEvents(menu, this);
         getServer().getPluginManager().registerEvents(enchants, this);
 
         drills.startSyncTask();
+        animation.start();
 
         for (String cmd : new String[]{"itemselector", "nixoria", "nu", "soulbind", "customitems"}) {
             var c = getCommand(cmd);
@@ -54,8 +58,8 @@ public final class NixoriaUtilsPlugin extends JavaPlugin {
         }
 
         getLogger().info("Nixoria Utils " + getDescription().getVersion()
-                + " von SampleCraft geladen — 9 Bohrer, " + WeaponCatalog.ALL.size() + " Custom-Items (LeafMC/Paper 26.2–26.3).");
-        getLogger().info("Texture-Pack: /texturepack/build/libs/Nixoria-Texturepack-26.1-26.3.zip (formate 84–97.1, MC 26.1–26.3).");
+                + " von SampleCraft geladen — 9 Bohrer, " + WeaponCatalog.ALL.size() + " Custom-Items (LeafMC/Paper 26.2–26.3, Animation aktiv).");
+        getLogger().info("Texture-Pack: /texturepack/build/libs/Nixoria-Texturepack-26.1-26.3.zip (formate 84–97, MC 26.1–26.3).");
     }
 
     @Override
