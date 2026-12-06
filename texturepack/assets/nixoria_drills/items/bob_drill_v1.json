@@ -1,0 +1,78 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "nixoria_drills:item/bob_drill_v1_body"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "cases": [
+          {
+            "when": 0,
+            "model": {
+              "type": "minecraft:model",
+              "model": "nixoria_drills:item/bob_drill_v1_head_0"
+            }
+          },
+          {
+            "when": 1,
+            "model": {
+              "type": "minecraft:model",
+              "model": "nixoria_drills:item/bob_drill_v1_head_1"
+            }
+          },
+          {
+            "when": 2,
+            "model": {
+              "type": "minecraft:model",
+              "model": "nixoria_drills:item/bob_drill_v1_head_2"
+            }
+          },
+          {
+            "when": 3,
+            "model": {
+              "type": "minecraft:model",
+              "model": "nixoria_drills:item/bob_drill_v1_head_3"
+            }
+          },
+          {
+            "when": 4,
+            "model": {
+              "type": "minecraft:model",
+              "model": "nixoria_drills:item/bob_drill_v1_head_4"
+            }
+          },
+          {
+            "when": 5,
+            "model": {
+              "type": "minecraft:model",
+              "model": "nixoria_drills:item/bob_drill_v1_head_5"
+            }
+          },
+          {
+            "when": 6,
+            "model": {
+              "type": "minecraft:model",
+              "model": "nixoria_drills:item/bob_drill_v1_head_6"
+            }
+          },
+          {
+            "when": 7,
+            "model": {
+              "type": "minecraft:model",
+              "model": "nixoria_drills:item/bob_drill_v1_head_7"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "nixoria_drills:item/bob_drill_v1_head_0"
+        }
+      }
+    ]
+  },
+  "hand_animation_on_swap": false
+}

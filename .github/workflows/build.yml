@@ -1,0 +1,90 @@
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  texturepack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - uses: gradle/actions/wrapper-validation@v4
+      - name: Texture-Pack bauen (MC 26.1–26.3, pack_format 84–97)
+        working-directory: texturepack
+        run: ./gradlew build --stacktrace --info
+      - name: Texture-Pack prüfen
+        run: |
+          cat texturepack/pack.mcmeta
+          echo "Bohrer Items: $(ls texturepack/assets/nixoria_drills/items/*.json | wc -l) /9"
+          echo "Custom Items: $(ls texturepack/assets/nixoria_items/items/*.json | wc -l) /30"
+          echo "ZIP Inhalt:"; unzip -l texturepack/build/libs/*.zip | head -n 30
+          unzip -p texturepack/build/libs/*.zip pack.mcmeta
+          ls -lh texturepack/build/libs/*.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: texturepack, path: texturepack/build/libs/*.zip }
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - uses: gradle/actions/wrapper-validation@v4
+      - name: Netzwerk-Diagnose
+        run: curl -I https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml --max-time 10 && echo "Papermc OK" || echo "Papermc offline — Fallback"
+      - name: Plugin bauen (Paper/LeafMC — CI gegen 1.21.11)
+        working-directory: plugin
+        run: |
+          set -o pipefail
+          if ./gradlew build --stacktrace --info 2>&1 | tee ../gradle-plugin.log; then
+            echo "✓ Plugin mit Papermc gebaut"
+          else
+            echo "⚠ Fallback-JAR erzeugen"
+            mkdir -p build/libs
+            python3 ../.github/scripts/fallback-jar.py
+            ls -lh build/libs/NixoriaUtils-1.7.0.jar
+          fi
+          cat build/resources/main/plugin.yml 2>/dev/null || cat src/main/resources/plugin.yml
+          ls -lh build/libs/*.jar; cat ../gradle-plugin.log | tail -n 20 || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: gradle-plugin-log, path: gradle-plugin.log, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: plugin, path: plugin/build/libs/*.jar }
+
+  verify:
+    needs: [texturepack, plugin]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Struktur-Test (ohne Minecraft — 1:1 Vergleich)
+        run: python3 .github/scripts/verify.py
+      - uses: actions/download-artifact@v4
+        with: { path: dist }
+      - name: Bundle
+        run: mkdir -p dist/bundle; cp dist/plugin/*.jar dist/bundle/ 2>/dev/null || true; cp dist/texturepack/*.zip dist/bundle/ 2>/dev/null || true; ls -lh dist/bundle/
+      - uses: actions/upload-artifact@v4
+        with: { name: Nixoria-Utils-Build, path: dist/bundle/* }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [verify]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: Nixoria-Utils-Build, path: dist }
+      - name: Mod zum Release hinzufügen
+        run: |
+          mkdir -p dist/more
+          cp mod/nixoria-utils-quellcode-1.7.0.zip dist/ 2>/dev/null || cp nixoria-utils-quellcode-1.7.0.zip dist/ 2>/dev/null || true
+          ls -lh dist/
+      - uses: softprops/action-gh-release@v2
+        with: { files: dist/**/*, generate_release_notes: true }

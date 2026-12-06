@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.nixoria.drills.mixin.soulbound",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerSoulboundMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

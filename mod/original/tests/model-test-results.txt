@@ -1,0 +1,27 @@
+OK geometry jayjay_drill_v2_body.json
+OK geometry bob_drill_v3_body.json
+OK geometry bob_drill_v2_body.json
+OK geometry bob_drill_v1_head.json
+OK geometry sample_drill_v2_head.json
+OK geometry sample_drill_v1_body.json
+OK geometry bob_drill_v2_head.json
+OK geometry sample_drill_v3_head.json
+OK geometry jayjay_drill_v3_body.json
+OK geometry jayjay_drill_v2_head.json
+OK geometry jayjay_drill_v1_body.json
+OK geometry sample_drill_v1_head.json
+OK geometry bob_drill_v3_head.json
+OK geometry jayjay_drill_v3_head.json
+OK geometry jayjay_drill_v1_head.json
+OK geometry bob_drill_v1_body.json
+OK geometry sample_drill_v3_body.json
+OK geometry sample_drill_v2_body.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite sample_drill_v3.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite bob_drill_v3.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite sample_drill_v1.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite bob_drill_v1.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite jayjay_drill_v2.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite jayjay_drill_v1.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite sample_drill_v2.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite bob_drill_v2.json
+[20:12:34] [main/INFO]: [STDOUT]: OK composite jayjay_drill_v3.json

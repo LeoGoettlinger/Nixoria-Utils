@@ -1,0 +1,28 @@
+plugins {
+    id 'base'
+}
+
+group = 'net.nixoria'
+version = '1.7.0'
+base { archivesName = 'Nixoria-Texturepack-26.1-26.3' }
+
+tasks.register('buildTexturePack', Zip) {
+    description = 'Baut das Resource-Pack-ZIP für Minecraft 26.1–26.3.'
+    group = 'build'
+    archiveBaseName.set('Nixoria-Texturepack-26.1-26.3')
+    archiveVersion.set('')
+    archiveExtension.set('zip')
+    destinationDirectory.set(layout.buildDirectory.dir('libs'))
+    from(layout.projectDirectory.file('pack.mcmeta'))
+    from(layout.projectDirectory.dir('assets'))
+}
+
+tasks.named('build') {
+    dependsOn('buildTexturePack')
+}
+
+tasks.withType(Zip).configureEach {
+    // pack.mcmeta und assets/ müssen auf ZIP-Ebene liegen, nicht in einem Unterordner.
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

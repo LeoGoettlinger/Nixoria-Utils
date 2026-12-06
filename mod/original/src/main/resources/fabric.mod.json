@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "nixoria_drills",
+  "version": "1.7.0",
+  "name": "Nixoria Utils",
+  "description": "39 individuelle Items und Bohrer, OP-Verwaltung, Item-Menüs, Soulbound und Laufzeit-Konfiguration.",
+  "authors": [
+    "JayJay",
+    "Nixoria"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.nixoria.drills.NixoriaDrills",
+      "net.nixoria.drills.Soulbound",
+      "net.nixoria.items.NixoriaItems"
+    ],
+    "client": [
+      "net.nixoria.drills.client.DrillClient",
+      "net.nixoria.drills.client.DrillTooltip"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    {
+      "config": "nixoria_drills.client.mixins.json",
+      "environment": "client"
+    },
+    "nixoria_drills.soulbound.mixins.json"
+  ],
+  "provides": [
+    "nixoria_items",
+    "nixoria_utils"
+  ]
+}

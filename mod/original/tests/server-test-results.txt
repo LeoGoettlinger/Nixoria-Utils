@@ -1,0 +1,10 @@
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS jayjay_drill_v1 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS jayjay_drill_v2 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS jayjay_drill_v3 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS bob_drill_v1 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS bob_drill_v2 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS bob_drill_v3 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS sample_drill_v1 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS sample_drill_v2 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST PASS sample_drill_v3 geometry, eye-height on X/Z, normal, single, enchants, ore selection
+[20:12:45] [Server thread/INFO]: [STDOUT]: DRILL-TEST ALL 9 PASSED

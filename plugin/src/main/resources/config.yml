@@ -1,0 +1,6 @@
+# Nixoria Utils — Laufzeit-Schalter (Port von config/nixoria-utils.json)
+# enabled: false deaktiviert Spezialfähigkeiten, automatischen Bohrer-Flächenabbau,
+# Moduswechsel, Menü, neue Item-Ausgabe und neue Soulbound-Bindungen.
+# Vorhandene Items, Namen, Verzauberungen und Soulbound-Bindungen bleiben erhalten.
+# Befehle: /nu disablemod | /nu enablemod | /nu reload
+enabled: true

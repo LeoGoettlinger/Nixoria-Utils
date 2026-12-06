@@ -1,0 +1,3 @@
+TOOLTIP TEST PASS JAYJAY: original enchant/lore objects / title and motto bold gradient / motto after enchantments
+TOOLTIP TEST PASS BOB: original enchant/lore objects / title and motto bold gradient / motto after enchantments
+TOOLTIP TEST PASS SAMPLE: original enchant/lore objects / title and motto bold gradient / motto after enchantments

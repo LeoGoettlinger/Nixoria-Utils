@@ -1,0 +1,1 @@
+[19:08:49] [main/INFO]: [STDOUT]: SOULBOUND PASS: persistent marker, original components, bound drills, vanilla stacks and custom items retained, ordinary items dropped, original slots, no duplication, plain bottom tooltip label, safe unbind preserving custom data
