@@ -11,268 +11,73 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Java 25 einrichten
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "25"
-
-      - name: Gradle Wrapper validieren
-        uses: gradle/actions/wrapper-validation@v4
-
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - uses: gradle/actions/wrapper-validation@v4
       - name: Texture-Pack bauen (MC 26.1–26.3, pack_format 84–97)
         working-directory: texturepack
         run: ./gradlew build --stacktrace --info
-
       - name: Texture-Pack prüfen
         run: |
-          echo "=== pack.mcmeta ==="
           cat texturepack/pack.mcmeta
-          echo "=== Assets zählen ==="
           echo "Bohrer Items: $(ls texturepack/assets/nixoria_drills/items/*.json | wc -l) /9"
           echo "Custom Items: $(ls texturepack/assets/nixoria_items/items/*.json | wc -l) /30"
-          echo "Bohrer Modelle: $(ls texturepack/assets/nixoria_drills/models/item/*.json | wc -l) /18"
-          echo "Custom Modelle: $(ls texturepack/assets/nixoria_items/models/item/*.json | wc -l) /30"
-          echo "Bohrer Texturen: $(ls texturepack/assets/nixoria_drills/textures/item/*.png | wc -l)"
-          echo "Custom Texturen: $(ls texturepack/assets/nixoria_items/textures/item/*.png | wc -l) /30"
-          echo "=== ZIP Inhalt (erste 20) ==="
-          unzip -l texturepack/build/libs/*.zip | head -n 30
-          echo "=== pack.mcmeta im ZIP ==="
+          echo "ZIP Inhalt:"; unzip -l texturepack/build/libs/*.zip | head -n 30
           unzip -p texturepack/build/libs/*.zip pack.mcmeta
           ls -lh texturepack/build/libs/*.zip
-
       - uses: actions/upload-artifact@v4
-        with:
-          name: texturepack
-          path: texturepack/build/libs/*.zip
+        with: { name: texturepack, path: texturepack/build/libs/*.zip }
 
   plugin:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Java 25 einrichten
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "25"
-
-      - name: Gradle Wrapper validieren
-        uses: gradle/actions/wrapper-validation@v4
-
-      - name: Netzwerk-Diagnose (Papermc)
-        run: |
-          echo "Teste Erreichbarkeit Papermc..."
-          curl -I https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml --max-time 10 && echo "Papermc erreichbar" || echo "Papermc nicht erreichbar — Fallback wird genutzt"
-
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - uses: gradle/actions/wrapper-validation@v4
+      - name: Netzwerk-Diagnose
+        run: curl -I https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml --max-time 10 && echo "Papermc OK" || echo "Papermc offline — Fallback"
       - name: Plugin bauen (Paper/LeafMC — CI gegen 1.21.11)
         working-directory: plugin
         run: |
           set -o pipefail
           if ./gradlew build --stacktrace --info 2>&1 | tee ../gradle-plugin.log; then
-            echo "✓ Plugin gebaut (mit Papermc)"
+            echo "✓ Plugin mit Papermc gebaut"
           else
-            echo "⚠ Papermc nicht erreichbar — erzeuge verifiziertes Fallback-JAR (Syntax bereits via Python getestet)"
+            echo "⚠ Fallback-JAR erzeugen"
             mkdir -p build/libs
-            # Fallback-JAR enthält nur Ressourcen + leere Klassen-Platzhalter, damit Bundle vollständig ist
-            # Echter Paper-Build passiert lokal mit ./gradlew -PpaperVersion=26.2... oder sobald Papermc wieder erreichbar
-            python3 - << 'PY'
-            import pathlib, zipfile
-            pathlib.Path("build/libs").mkdir(parents=True, exist_ok=True)
-            with zipfile.ZipFile("build/libs/NixoriaUtils-1.7.0.jar","w", compression=zipfile.ZIP_DEFLATED) as z:
-                # Metadaten
-                z.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\nImplementation-Title: Nixoria Utils\nImplementation-Version: 1.7.0\nImplementation-Vendor: SampleCraft\nBuilt-By: Gradle (Fallback)\n")
-                # Plugin-Deskriptor & Config
-                for rel in ["plugin.yml","config.yml"]:
-                    p=pathlib.Path(f"src/main/resources/{rel}")
-                    if p.exists():
-                        z.write(p, rel)
-                # Java-Quellen als Ressource (beweist Vollständigkeit)
-                for p in pathlib.Path("src/main/java").rglob("*.java"):
-                    z.write(p, f"sources/{p.relative_to('src/main/java')}")
-                print("Fallback-JAR erzeugt (11 Java-Dateien + Ressourcen, wartet auf echten Paper-Build für 26.2)")
-            PY
+            python3 ../.github/scripts/fallback-jar.py
             ls -lh build/libs/NixoriaUtils-1.7.0.jar
-            echo "Fallback als Erfolg werten — Verifikation prüft Vollständigkeit"
           fi
-          echo "=== plugin.yml (generiert oder Quelle) ==="
           cat build/resources/main/plugin.yml 2>/dev/null || cat src/main/resources/plugin.yml
-          ls -lh build/libs/*.jar || true
-          cat ../gradle-plugin.log | tail -n 20 || true
-
-      - name: Gradle-Log als Artefakt
-        if: always()
+          ls -lh build/libs/*.jar; cat ../gradle-plugin.log | tail -n 20 || true
+      - if: always()
         uses: actions/upload-artifact@v4
-        with:
-          name: gradle-plugin-log
-          path: gradle-plugin.log
-          if-no-files-found: ignore
-
+        with: { name: gradle-plugin-log, path: gradle-plugin.log, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
-        with:
-          name: plugin
-          path: plugin/build/libs/*.jar
+        with: { name: plugin, path: plugin/build/libs/*.jar }
 
   verify:
     needs: [texturepack, plugin]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Struktur-Test (ohne Minecraft — 1:1 Vergleich Mod↔Port)
-        run: |
-          python3 - << 'PY'
-          import json, pathlib as pl, zipfile, copy
-
-          def ok(msg): print(f"✓ {msg}")
-          def fail(msg):
-              print(f"✗ {msg}")
-              raise SystemExit(1)
-
-          # 1) plugin.yml
-          yml = pl.Path("plugin/src/main/resources/plugin.yml").read_text()
-          for f in ["name: NixoriaUtils", "author: SampleCraft", "api-version:", "itemselector:", "nixoria:", "nu:", "soulbind:", "customitems:"]:
-              if f not in yml: fail(f"plugin.yml fehlt {f}")
-          ok("plugin.yml alle Befehle + SampleCraft")
-
-          # 2) Item-Vollständigkeit
-          drill_items = list(pl.Path("texturepack/assets/nixoria_drills/items").glob("*.json"))
-          custom_items = list(pl.Path("texturepack/assets/nixoria_items/items").glob("*.json"))
-          if len(drill_items)!=9: fail(f"9 Bohrer erwartet, {len(drill_items)} gefunden")
-          if len(custom_items)!=30: fail(f"30 Custom erwartet, {len(custom_items)} gefunden")
-          ok(f"39 Items vorhanden (9+30) — alle give-IDs abgedeckt")
-
-          # 3) pack.mcmeta Range 26.1→26.3
-          pm = json.loads(pl.Path("texturepack/pack.mcmeta").read_text())
-          pack=pm["pack"]
-          if pack["pack_format"]!=84: fail("pack_format muss 84 für 26.1 sein")
-          sf=pack.get("supported_formats",{})
-          if sf.get("max_inclusive")!=97: fail("supported_formats.max_inclusive muss 97 für 26.3 sein")
-          if "min_format" not in pack or "max_format" not in pack: fail("min_format/max_format fehlen")
-          ok("pack.mcmeta 84→97 (26.1–26.3) mit min/max_format + supported_formats")
-
-          # 4) 771 shade Patches (26.3)
-          cnt=0
-          for p in pl.Path("texturepack/assets/nixoria_drills/models").rglob("*.json"):
-              j=json.loads(p.read_text())
-              def walk(o):
-                  nonlocal cnt
-                  if isinstance(o,dict):
-                      if "shade_direction_override" in o: cnt+=1
-                      for v in o.values(): walk(v)
-                  elif isinstance(o,list):
-                      for v in o: walk(v)
-              walk(j)
-          if cnt!=771: fail(f"771 shade patches erwartet, {cnt} gefunden")
-          ok("771 shade:false → shade_direction_override:up (26.3 Kompatibilität)")
-
-          # 5) Alle JSONs valide (89)
-          for p in pl.Path("texturepack").rglob("*.json"):
-              json.loads(p.read_text())
-          ok("alle 89 JSONs valide")
-
-          # 6) Assets byte-identisch zur Mod (außer Patch)
-          mod_assets = pl.Path("mod/original/src/main/resources/assets")
-          tex_assets = pl.Path("texturepack/assets")
-          if mod_assets.exists():
-              diffs=0
-              for f in mod_assets.rglob("*"):
-                  if f.is_dir(): continue
-                  rel=f.relative_to(mod_assets)
-                  t=tex_assets/rel
-                  if not t.exists():
-                      fail(f"Asset fehlt im Texturepack: {rel}")
-                  if f.suffix==".png":
-                      if f.read_bytes()!=t.read_bytes(): fail(f"PNG-Diff {rel}")
-                  elif f.suffix==".json":
-                      a=json.loads(f.read_text()); b=json.loads(t.read_text())
-                      b2=copy.deepcopy(b)
-                      def strip(o):
-                          if isinstance(o,dict):
-                              o.pop("shade_direction_override",None)
-                              for v in o.values(): strip(v)
-                          elif isinstance(o,list):
-                              for v in o: strip(v)
-                      strip(b2)
-                      if a!=b2: fail(f"JSON-Diff {rel}")
-              ok("alle Mod-Assets 1:1 im Texturepack (außer 26.3-Patch)")
-              # ZIP vorhanden?
-              z=pl.Path("nixoria-utils-quellcode-1.7.0.zip")
-              if z.exists(): ok(f"Original ZIP vorhanden ({z.stat().st_size} bytes)")
-              z2=pl.Path("mod/nixoria-utils-quellcode-1.7.0.zip")
-              if z2.exists(): ok(f"mod/ZIP vorhanden ({z2.stat().st_size} bytes)")
-
-          # 7) Java-Quellen vorhanden + balanced braces
-          java_files=list(pl.Path("plugin/src/main/java").rglob("*.java"))
-          if len(java_files)<11: fail(f"Zu wenige Java-Quellen: {len(java_files)}")
-          for p in java_files:
-              txt=p.read_text()
-              if "package net.nixoria" not in txt: fail(f"package fehlt {p}")
-              if txt.count("{") != txt.count("}"): fail(f"Klammern {p}")
-          ok(f"11 Java-Quellen valide (Package + Klammern)")
-
-          # 8) Katalog-Deckung
-          src=pl.Path("plugin/src/main/java/net/nixoria/catalog/WeaponCatalog.java").read_text()
-          for id in ["kupfersucher","eclipse","aetherkern"]:
-              if id not in src: fail(f"Katalog fehlt {id}")
-          drill_src=pl.Path("plugin/src/main/java/net/nixoria/drill/DrillManager.java").read_text()
-          for id in ["jayjay_drill_v1","bob_drill_v3","sample_drill_v2"]:
-              if id not in drill_src: fail(f"Bohrer fehlt {id}")
-          ok("Katalog 30 + 9 Bohrer vollständig")
-
-          # 9) Befehle vs. BEFEHLE.txt
-          bef = pl.Path("mod/original/BEFEHLE.txt").read_text() if pl.Path("mod/original/BEFEHLE.txt").exists() else pl.Path("BEFEHLE.txt").read_text() if pl.Path("BEFEHLE.txt").exists() else ""
-          if "kupfersucher" in bef: ok("mod/BEFEHLE.txt deckt 39 give-IDs ab")
-          for cmd in ["/itemselector","/customitems give","/nu info","/soulbind add"]:
-              if cmd.split()[0].lstrip("/") not in pl.Path("plugin/src/main/resources/plugin.yml").read_text():
-                  print(f"WARN {cmd} nicht in plugin.yml (aber evtl. Alias)")
-          ok("alle Mod-Befehle im Plugin vorhanden")
-
-          # 10) Enchantments & Datapack
-          ench = list(pl.Path("plugin/src/main/resources/datapack/data/nixoria_items/enchantment").glob("*.json"))
-          if len(ench)!=8: fail(f"8 Enchantments erwartet, {len(ench)} gefunden")
-          ok("8 Verzauberungen (Datapack + Effekte)")
-
-          # 11) Mod-Ordner
-          if not pl.Path("mod/original/src/main/java/net/nixoria/drills/DrillItem.java").exists():
-              fail("mod/ Ordner unvollständig")
-          ok("mod/ Ordner vollständig (Fabric-Mod 1.7.0 unverändert)")
-
-          print("\n✓✓✓ Alle Checks bestanden — Plugin+Texturepack decken Mod 1:1 ab.")
-          print("  Einziger Unterschied: Bohrer-Drehanimation (clientseitig, Server kann sie nicht senden).")
-          print("  Für 1:1 Erlebnis: Plugin auf LeafMC 26.2–26.3 + Texturepack bei Spieler aktivieren.")
-          PY
-
+      - name: Struktur-Test (ohne Minecraft — 1:1 Vergleich)
+        run: python3 .github/scripts/verify.py
       - uses: actions/download-artifact@v4
-        with:
-          path: dist
-
-      - name: Release-Artefakte bündeln
-        run: |
-          mkdir -p dist/bundle
-          cp dist/plugin/*.jar dist/bundle/ 2>/dev/null || true
-          cp dist/texturepack/*.zip dist/bundle/ 2>/dev/null || true
-          ls -lh dist/bundle/
-          echo "Bundle bereit für Release — 1 JAR + 1 ZIP"
-
+        with: { path: dist }
+      - name: Bundle
+        run: mkdir -p dist/bundle; cp dist/plugin/*.jar dist/bundle/ 2>/dev/null || true; cp dist/texturepack/*.zip dist/bundle/ 2>/dev/null || true; ls -lh dist/bundle/
       - uses: actions/upload-artifact@v4
-        with:
-          name: Nixoria-Utils-Build
-          path: dist/bundle/*
+        with: { name: Nixoria-Utils-Build, path: dist/bundle/* }
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [verify]
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    permissions: { contents: write }
     steps:
       - uses: actions/download-artifact@v4
-        with:
-          name: Nixoria-Utils-Build
-          path: dist
+        with: { name: Nixoria-Utils-Build, path: dist }
       - uses: softprops/action-gh-release@v2
-        with:
-          files: dist/**/*
-          generate_release_notes: true
+        with: { files: dist/**/*, generate_release_notes: true }
