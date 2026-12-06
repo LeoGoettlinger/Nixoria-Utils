@@ -1,0 +1,32 @@
+name: NixoriaUtils
+version: '${version}'
+main: net.nixoria.NixoriaUtilsPlugin
+api-version: '26.2'
+author: SampleCraft
+description: "Nixoria Utils — 39 Items (9 Bohrer, 30 Custom-Items), OP-Verwaltung, Item-Menüs, Soulbound und Laufzeit-Konfiguration. Port der Fabric-Mod 1.7.0 für LeafMC 26.2–26.3."
+website: "https://github.com/LeoGoettlinger/Nixoria-Utils"
+commands:
+  itemselector:
+    description: "Öffnet das OP-Item-Menü (Bohrer-Seite)."
+    usage: "/itemselector"
+    permission: nixoria.op
+  nixoria:
+    description: "OP-Item-Menü und Item-Ausgabe."
+    usage: "/nixoria [items|give <Item>]"
+    permission: nixoria.op
+  nu:
+    description: "Nixoria-Utils-Hauptbefehl (help, reload, disablemod, enablemod, itemmenu, drills, info, give, remove, soulbind)."
+    usage: "/nu [help|reload|disablemod|enablemod|itemmenu|drills|info [Item]|give <Player> <Item>|remove <Player> <Item>|soulbind add/remove [Player]]"
+    permission: nixoria.op
+  soulbind:
+    description: "Soulbound-Bindung für das Item in der Haupthand setzen oder entfernen."
+    usage: "/soulbind add/remove [Player]"
+    permission: nixoria.op
+  customitems:
+    description: "Custom-Items geben oder entfernen."
+    usage: "/customitems give/remove <Player> <Item>"
+    permission: nixoria.op
+permissions:
+  nixoria.op:
+    description: "Alle Nixoria-Utils-Befehle (OP-only, wie in der Fabric-Mod)."
+    default: op

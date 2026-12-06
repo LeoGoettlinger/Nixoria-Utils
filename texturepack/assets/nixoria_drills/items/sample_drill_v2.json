@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "nixoria_drills:item/sample_drill_v2_body"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "nixoria_drills:item/sample_drill_v2_head"
+      }
+    ]
+  },
+  "hand_animation_on_swap": false
+}
