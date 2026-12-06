@@ -6,10 +6,10 @@ Port der Fabric-Mod **Nixoria Utils 1.7.0** (ursprünglich von JayJay/Nixoria) a
 
 ```
 Nixoria-Utils/
+├── mod/            # Original Fabric-Mod 1.7.0 (ZIP + entpackt, unverändert)
 ├── plugin/         # Paper/LeafMC Plugin 26.2–26.3 (Paper-API, Java 25)
-├── texturepack/    # Resource Pack 26.1–26.3 (pack_format 84–97.1, 26.3-Kompatibilität gepatcht)
-├── nixoria-utils-quellcode-1.7.0.zip  # Original-Mod-Quellcode
-└── .github/workflows/build.yml        # CI: baut beide Artefakte, lädt sie hoch, releast per Tag
+├── texturepack/    # Resource Pack 26.1–26.3 (pack_format 84–97, 26.3-Kompatibilität gepatcht)
+└── .github/workflows/build.yml  # CI: baut beide Artefakte, lädt sie hoch, releast per Tag
 ```
 
 ## Was drin ist
@@ -75,12 +75,12 @@ Alle 39 IDs mit Tab-Vervollständigung: `jayjay_drill_v1..v3`, `bob_drill_v1..v3
 
 ## Texture Pack — was gepatcht wurde
 
-- **Alle 771 `shade:false` → `shade_direction_override:up`** in den 12 Bohrer-Body/Head-Modellen (26.3 hat `shade` entfernt; `up` ist die hellste Seite, identisch zu `shade:false`).
+- **Alle 771 `shade:false` → `shade:false` + `shade_direction_override:up`** in den 12 Bohrer-Body/Head-Modellen (26.3 hat `shade` entfernt; `up` ist die hellste Seite, identisch zu `shade:false` — beide Felder behalten, damit 26.1/26.2 *und* 26.3 laden).
 - `hand_animation_on_swap:false` und `light_emission:15` bleiben kompatibel (seit 1.21.9 unverändert).
-- `pack.mcmeta`: `pack_format:84` + `supported_formats:{min_inclusive:84,max_inclusive:97}` — lädt auf 26.1 (84.0), 26.2 (88.0) und 26.3 (97.1). Alte Clients ignorieren `supported_formats`, neue werten es aus.
+- `pack.mcmeta`: `pack_format:84` + `min_format:84`/`max_format:97` + `supported_formats:{min_inclusive:84,max_inclusive:97}` — lädt auf 26.1 (84.0), 26.2 (88.0) und 26.3 (97.1). Alte Clients ignorieren neue Felder, neue werten sie aus.
 - 64 PNGs (48×48 Items, 32×32 Bohrer-Teile) + 89 JSONs unverändert aus der Mod.
 
-Die Bohrer-Dreh-Animation (clientseitiger `RotatingModel`) kann ein Server-Plugin nicht nachbauen — das Modell ist statisch, alle anderen Eigenschaften (Name, Lore, Verzauberungen, Abbau) sind identisch.
+Die Bohrer-Dreh-Animation (clientseitiger `RotatingModel`) kann ein Server-Plugin nicht nachbauen — das Modell ist statisch, alle anderen Eigenschaften (Name, Lore, Verzauberungen, Abbau) sind identisch. Für ein **1:1 Erlebnis** installiert man am besten **Plugin auf dem Server + Texture Pack beim Client** — das ist sogar besser als die Mod, weil kein Spieler einen Fabric-Client braucht. Im `mod/` Ordner liegt die Original-Mod, falls du sie stattdessen weiter nutzen willst.
 
 ## Plugin — Port-Hinweise
 

@@ -1,0 +1,61 @@
+NIXORIA UTILS 1.7.0 — BEFEHLE
+Alle Mod-Befehle nur für OP-Spieler. <Player> = Online-Spieler (oder @s). [Player] = optional.
+
+/itemselector
+/nixoria
+/nu help
+/nu reload
+/nu disablemod
+/nu enablemod
+/nu itemmenu
+/nu drills
+/nu info
+/nu info <Item>
+/soulbind add [Player]
+/soulbind remove [Player]
+/nu soulbind add/remove [Player]
+/customitems give <Player> <Item>
+/customitems remove <Player> <Item>
+/nu give <Player> <Item>
+/nu remove <Player> <Item>
+
+ALLE 39 GIVE-BEFEHLE (auf sich selbst):
+/customitems give @s jayjay_drill_v1
+/customitems give @s jayjay_drill_v2
+/customitems give @s jayjay_drill_v3
+/customitems give @s bob_drill_v1
+/customitems give @s bob_drill_v2
+/customitems give @s bob_drill_v3
+/customitems give @s sample_drill_v1
+/customitems give @s sample_drill_v2
+/customitems give @s sample_drill_v3
+/customitems give @s kupfersucher
+/customitems give @s forstaxt
+/customitems give @s sandgleiter
+/customitems give @s feldklinge
+/customitems give @s seefaden
+/customitems give @s waldspanner
+/customitems give @s daemmerstahl
+/customitems give @s eisenkern
+/customitems give @s mooshacker
+/customitems give @s salzspaten
+/customitems give @s saatsporn
+/customitems give @s perlentaucher
+/customitems give @s splitterschnapper
+/customitems give @s glasbruch
+/customitems give @s bernsteinbeil
+/customitems give @s riffgabel
+/customitems give @s basaltstampfer
+/customitems give @s frostspaten
+/customitems give @s sonnenrechen
+/customitems give @s lavakern
+/customitems give @s sturmschneider
+/customitems give @s nebelbogen
+/customitems give @s gletscherklaue
+/customitems give @s phasenstab
+/customitems give @s waechtersiegel
+/customitems give @s obsidianbrecher
+/customitems give @s horizontlanze
+/customitems give @s sternenamboss
+/customitems give @s eclipse
+/customitems give @s aetherkern

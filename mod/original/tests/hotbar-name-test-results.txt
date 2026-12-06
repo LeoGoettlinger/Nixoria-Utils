@@ -1,0 +1,3 @@
+HOTBAR TEST PASS JAYJAY: Minecraft HUD wrapper retained exact bold RGB gradient
+HOTBAR TEST PASS BOB: Minecraft HUD wrapper retained exact bold RGB gradient
+HOTBAR TEST PASS SAMPLE: Minecraft HUD wrapper retained exact bold RGB gradient

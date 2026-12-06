@@ -1,7 +1,7 @@
 name: NixoriaUtils
 version: '${version}'
 main: net.nixoria.NixoriaUtilsPlugin
-api-version: '26.2'
+api-version: '${apiVersion}'
 author: SampleCraft
 description: "Nixoria Utils — 39 Items (9 Bohrer, 30 Custom-Items), OP-Verwaltung, Item-Menüs, Soulbound und Laufzeit-Konfiguration. Port der Fabric-Mod 1.7.0 für LeafMC 26.2–26.3."
 website: "https://github.com/LeoGoettlinger/Nixoria-Utils"

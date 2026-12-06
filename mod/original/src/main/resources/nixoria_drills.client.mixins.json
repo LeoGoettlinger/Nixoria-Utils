@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.nixoria.drills.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ClientPlayerSwingMixin"],
+  "injectors": {"defaultRequire": 1}
+}

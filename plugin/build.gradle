@@ -10,12 +10,13 @@ base { archivesName = 'NixoriaUtils' }
  * LeafMC 26.2–26.3 ist ein Paper-Fork und Paper-API-kompatibel.
  * Ziel: gegen Paper-API 26.2 bauen, damit das JAR auf LeafMC/Paper 26.2–26.3 läuft.
  * Da Paper 26.x zum Zeitpunkt des CI-Builds noch nicht im öffentlichen Maven liegt,
- * wird hier per Property umgeschaltet:
- *   ./gradlew build                        -> baut gegen 1.21.11 (CI, verifiziert Logic)
- *   ./gradlew build -PpaperVersion=26.2.build.42 -> baut gegen LeafMC 26.2 (Release)
- * plugin.yml api-version bleibt 26.2 — das JAR lädt auf 26.2–26.3, die API ist kompatibel.
+ * wird per Property umgeschaltet:
+ *   ./gradlew build                        -> baut gegen 1.21.11 (CI, verifiziert Logik)
+ *   ./gradlew build -PpaperVersion=26.2.build.42 -PapiVersion=26.2 -> Release für LeafMC
+ * plugin.yml api-version wird passend ersetzt (CI=1.21.11, Release=26.2).
  */
 def paperVersion = findProperty('paperVersion') ?: '1.21.11-R0.1-SNAPSHOT'
+def apiVersion = findProperty('apiVersion') ?: (paperVersion.startsWith('1.21') ? '1.21' : '26.2')
 
 repositories {
     mavenCentral()
@@ -35,6 +36,10 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+tasks.named('processResources') {
+    expand('version': project.version, 'apiVersion': apiVersion)
+}
+
 tasks.named('jar') {
     archiveBaseName.set('NixoriaUtils')
     archiveVersion.set(project.version)
@@ -43,11 +48,8 @@ tasks.named('jar') {
             'Implementation-Title': 'Nixoria Utils',
             'Implementation-Version': project.version,
             'Implementation-Vendor': 'SampleCraft',
-            'Built-By': 'Gradle'
+            'Built-By': 'Gradle',
+            'Paper-Api-Version': paperVersion
         )
     }
-}
-
-tasks.named('processResources') {
-    expand('version': project.version)
 }

@@ -1,0 +1,1334 @@
+{
+  "ambientocclusion": false,
+  "gui_light": "front",
+  "textures": {
+    "atlas": "nixoria_items:item/sonnenrechen",
+    "particle": "nixoria_items:item/sonnenrechen"
+  },
+  "elements": [
+    {
+      "name": "Kernschaft",
+      "from": [
+        7.39,
+        1,
+        7.35
+      ],
+      "to": [
+        8.61,
+        12.3,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Griff",
+      "from": [
+        7.215,
+        1.6,
+        7.2
+      ],
+      "to": [
+        8.785,
+        5.4,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            0.2,
+            3.8,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            0.2,
+            3.8,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Griffring 0",
+      "from": [
+        7.16,
+        1.85,
+        7.19
+      ],
+      "to": [
+        8.84,
+        2.09,
+        8.81
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Griffring 1",
+      "from": [
+        7.16,
+        2.52,
+        7.19
+      ],
+      "to": [
+        8.84,
+        2.76,
+        8.81
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Griffring 2",
+      "from": [
+        7.16,
+        3.19,
+        7.19
+      ],
+      "to": [
+        8.84,
+        3.43,
+        8.81
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Griffring 3",
+      "from": [
+        7.16,
+        3.86,
+        7.19
+      ],
+      "to": [
+        8.84,
+        4.1,
+        8.81
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Griffring 4",
+      "from": [
+        7.16,
+        4.53,
+        7.19
+      ],
+      "to": [
+        8.84,
+        4.77,
+        8.81
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            8.2,
+            11.8,
+            11.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Endkappe",
+      "from": [
+        7.14,
+        0.8,
+        7.15
+      ],
+      "to": [
+        8.86,
+        1.45,
+        8.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Manschette",
+      "from": [
+        7.09,
+        11.75,
+        7.05
+      ],
+      "to": [
+        8.91,
+        12.6,
+        8.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            8.2,
+            3.8,
+            11.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Hackenkopf",
+      "from": [
+        6.7,
+        11.7,
+        7.0
+      ],
+      "to": [
+        10.1,
+        13.4,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            0.2,
+            11.8,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ausleger",
+      "from": [
+        9,
+        12.05,
+        7.25
+      ],
+      "to": [
+        14.0,
+        13.25,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Hackenzahn",
+      "from": [
+        13.05,
+        9.15,
+        7.45
+      ],
+      "to": [
+        14.4,
+        13.15,
+        8.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            0.2,
+            15.8,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            0.2,
+            15.8,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.725000000000001,
+          11.15,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "Feldrune-L",
+      "from": [
+        9.4,
+        12.45,
+        6.98
+      ],
+      "to": [
+        13.4,
+        12.72,
+        7.14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "name": "Feldrune-R",
+      "from": [
+        9.4,
+        12.45,
+        8.86
+      ],
+      "to": [
+        13.4,
+        12.72,
+        9.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "name": "Saatkern",
+      "from": [
+        7.95,
+        12.05,
+        8.8
+      ],
+      "to": [
+        9.05,
+        13.15,
+        9.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            4.2,
+            11.8,
+            7.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            8.2,
+            4.2,
+            11.8,
+            7.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            12.2,
+            3.8,
+            15.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.5,
+          12.6,
+          9.35
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "light_emission": 6
+    },
+    {
+      "name": "Saatkern-Fassung",
+      "from": [
+        8.143,
+        12.242,
+        9.92
+      ],
+      "to": [
+        8.857,
+        12.957,
+        10.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            0.2,
+            4.2,
+            3.8,
+            7.8
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.5,
+          12.6,
+          10.08
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "light_emission": 6
+    },
+    {
+      "name": "Zusätzlicher Rechenzahn",
+      "from": [
+        10.75,
+        10,
+        7.54
+      ],
+      "to": [
+        11.45,
+        12.3,
+        8.46
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "south": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            4.2,
+            7.8,
+            7.8
+          ]
+        },
+        "west": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#atlas",
+          "uv": [
+            12.2,
+            4.2,
+            15.8,
+            7.8
+          ]
+        },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            4.2,
+            0.2,
+            7.8,
+            3.8
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.1,
+          11.15,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        -36,
+        -29
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        5,
+        -44,
+        27
+      ],
+      "translation": [
+        2.2,
+        1.0,
+        0.5
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        5,
+        44,
+        -27
+      ],
+      "translation": [
+        -2.2,
+        1.0,
+        0.5
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        52
+      ],
+      "translation": [
+        0,
+        2.2,
+        0.2
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -52
+      ],
+      "translation": [
+        0,
+        2.2,
+        0.2
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2.7,
+        0
+      ],
+      "scale": [
+        0.48,
+        0.48,
+        0.48
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.77,
+        0.77,
+        0.77
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+  public void method_6104(net.minecraft.class_1268);
+    Code:
+       0: new           #524                // class org/spongepowered/asm/mixin/injection/callback/CallbackInfo
+       3: dup
+       4: ldc_w         #525                // String method_6104
+       7: iconst_1
+       8: invokespecial #528                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo."<init>":(Ljava/lang/String;Z)V
+      11: astore_2
+      12: aload_0
+      13: aload_1
+      14: aload_2
+      15: invokespecial #532                // Method handler$bbn000$nixoria_drills$nixoria$skipMiningSwing:(Lnet/minecraft/class_1268;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+      18: aload_2
+      19: invokevirtual #535                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo.isCancelled:()Z
+      22: ifeq          26
+      25: return
+      26: aload_0
+      27: aload_1
+      28: invokespecial #537                // Method net/minecraft/class_742.method_6104:(Lnet/minecraft/class_1268;)V
+      31: aload_0
+      32: getfield      #207                // Field field_3944:Lnet/minecraft/class_634;
+      35: new           #539                // class net/minecraft/class_2879
+      38: dup
+      39: aload_1
+      40: invokespecial #541                // Method net/minecraft/class_2879."<init>":(Lnet/minecraft/class_1268;)V
+      43: invokevirtual #344                // Method net/minecraft/class_634.method_52787:(Lnet/minecraft/class_2596;)V
+      46: return
+
+  public void method_7331();
+
+Verified injection of cancellable handler in actual Fabric 1.21.11 client. GLFW initialization failed: no display platform; actual rendered animation not tested.

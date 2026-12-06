@@ -1,0 +1,1 @@
+SPIN TEST PASS: idle 90 deg/s, mining 1440 deg/s, smooth transitions

@@ -1,0 +1,1 @@
+[19:08:45] [main/INFO]: [STDOUT]: ITEMS PASS: 30 unique cuboid 3D models, 30 independent abilities/cooldowns, 30 RGB hotbar names, no price tags, actual custom enchantment codecs and applied enchant levels, 39 item IDs and exact admin command tree, OP-only give/remove and soulbind, safe removal, persistent feature switch, balanced pickaxes, two swords, no armor.
