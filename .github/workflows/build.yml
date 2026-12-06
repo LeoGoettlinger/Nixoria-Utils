@@ -78,7 +78,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: Nixoria-Utils-Build, path: dist }
+      - name: Mod zum Release hinzufügen
+        run: |
+          mkdir -p dist/more
+          cp mod/nixoria-utils-quellcode-1.7.0.zip dist/ 2>/dev/null || cp nixoria-utils-quellcode-1.7.0.zip dist/ 2>/dev/null || true
+          ls -lh dist/
       - uses: softprops/action-gh-release@v2
         with: { files: dist/**/*, generate_release_notes: true }
