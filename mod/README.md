@@ -20,7 +20,7 @@ Benötigt Client **und** Server mit Fabric Loader 0.18.4 + Fabric API 0.141.6+1.
 | | Fabric Mod | Plugin + Texturepack (dieses Repo) |
 |---|---|---|
 | Installation | Mod muss bei jedem Spieler + Server installiert sein | Nur Server braucht JAR, Client nur Resource Pack |
-| Bohrer-Animation | Drehend (RotatingModel) | Statisch (Server kann Client-Animation nicht senden) |
+| Bohrer-Animation | Drehend (RotatingModel 90°/s idle → 1440°/s mining, smooth) | Drehend (8-Frame `custom_model_data` via Resource Pack + `DrillAnimation` 90°/s idle → 900°/s mining expm1-Blend — 1:1 wie Mod) |
 | Alles andere | 39 Items, Fähigkeiten, Soulbound, Befehle, Verzauberungen | 1:1 identisch |
 
 Autor Mod: JayJay/Nixoria — Autor Port: SampleCraft

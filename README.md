@@ -49,10 +49,12 @@ Nixoria-Utils/
 ```
 
 Artefakte:
-- `plugin/build/libs/NixoriaUtils-1.7.0.jar`
-- `texturepack/build/libs/Nixoria-Texturepack-26.1-26.3.zip`
+- `plugin/build/libs/NixoriaUtils-1.7.0.jar` — Paper/LeafMC Plugin
+- `texturepack/build/libs/Nixoria-Texturepack-26.1-26.3.zip` — Resource Pack 26.1–26.3
+- `mod/original/build/libs/nixoria-utils-1.21.11-1.7.0.jar` — originale Fabric-Mod 1.21.11
+- `nixoria-utils-quellcode-1.7.0.zip` — Original-Quellcode (unter `mod/`)
 
-Oder: GitHub Actions → letzter Workflow-Run → **Artifacts** herunterladen. Tags `v*` erzeugen automatisch ein GitHub Release.
+Oder: GitHub Actions → letzter Workflow-Run → **Artifacts** herunterladen. Tags `v*` erzeugen automatisch ein GitHub Release mit **allen 4 Dateien** (Plugin + Texture Pack + Mod + Quellcode).
 
 ### 2. Installieren
 
