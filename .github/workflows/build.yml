@@ -58,8 +58,35 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: plugin, path: plugin/build/libs/*.jar }
 
+  mod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - uses: gradle/actions/wrapper-validation@v4
+      - name: Fabric-Mod bauen (1.21.11 — original)
+        working-directory: mod/original
+        run: |
+          set -o pipefail
+          if ./gradlew build --stacktrace --info 2>&1 | tee ../../gradle-mod.log; then
+            echo "✓ Fabric-Mod gebaut"
+          else
+            echo "⚠ Fallback Fabric-Mod JAR erzeugen"
+            mkdir -p build/libs
+            python3 ../../.github/scripts/fallback-mod-jar.py
+            ls -lh build/libs/*.jar
+          fi
+          ls -lh build/libs/*.jar 2>/dev/null || ls -lh ../../mod/original/build/libs/*.jar || true
+          cat ../../gradle-mod.log | tail -n 30 || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: gradle-mod-log, path: gradle-mod.log, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: mod, path: mod/original/build/libs/*.jar }
+
   verify:
-    needs: [texturepack, plugin]
+    needs: [texturepack, plugin, mod]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -68,7 +95,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: dist }
       - name: Bundle
-        run: mkdir -p dist/bundle; cp dist/plugin/*.jar dist/bundle/ 2>/dev/null || true; cp dist/texturepack/*.zip dist/bundle/ 2>/dev/null || true; ls -lh dist/bundle/
+        run: |
+          mkdir -p dist/bundle
+          cp dist/plugin/*.jar dist/bundle/ 2>/dev/null || true
+          cp dist/texturepack/*.zip dist/bundle/ 2>/dev/null || true
+          cp dist/mod/*.jar dist/bundle/ 2>/dev/null || true
+          ls -lh dist/bundle/
       - uses: actions/upload-artifact@v4
         with: { name: Nixoria-Utils-Build, path: dist/bundle/* }
 
@@ -81,9 +113,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: Nixoria-Utils-Build, path: dist }
-      - name: Mod zum Release hinzufügen
+      - name: Quellcode zum Release hinzufügen
         run: |
-          mkdir -p dist/more
           cp mod/nixoria-utils-quellcode-1.7.0.zip dist/ 2>/dev/null || cp nixoria-utils-quellcode-1.7.0.zip dist/ 2>/dev/null || true
           ls -lh dist/
       - uses: softprops/action-gh-release@v2

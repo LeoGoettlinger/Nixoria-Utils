@@ -1,0 +1,21 @@
+# Gradle / Build
+.gradle/
+build/
+*/build/
+out/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local ZIP builds (CI erzeugt sie)
+# (nixoria-utils-quellcode liegt bewusst im Repo unter mod/)
